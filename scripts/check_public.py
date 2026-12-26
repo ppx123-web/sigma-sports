@@ -36,7 +36,7 @@ def check_source():
         path = ROOT / name
         if (not name.startswith(("apps/flutter_app/", "apps/rally_android/",
                                  ".github/workflows/", "scripts/"))
-                and name not in {".gitignore", "README.md", "apps/badminton_server/models.py"}):
+                and name not in {".gitignore", "README.md", "LICENSE", "apps/badminton_server/models.py"}):
             raise SystemExit(f"Unexpected source path: {name}")
         if path.is_symlink() or path.stat().st_size > 1_000_000 or name.lower().endswith(".onnx"):
             raise SystemExit(f"Unexpected binary or link: {name}")
@@ -55,6 +55,10 @@ def check_package(path):
         names = package.namelist()
         for name in names:
             check_name(name)
+        license_path = ("assets/LICENSE" if path.suffix == ".apk"
+                        else "Sigma Sports.app/Contents/Resources/LICENSE")
+        if package.read(license_path) != (ROOT / "LICENSE").read_bytes():
+            raise SystemExit("Packaged license does not match the repository")
         models = [n for n in names if n.lower().endswith(".onnx")]
         if path.suffix == ".apk":
             if sorted(models) != sorted("assets/" + name for name in WEIGHTS):

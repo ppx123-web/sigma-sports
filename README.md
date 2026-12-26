@@ -1,5 +1,6 @@
 # Sigma Sports
 
+[![License MITNC-1.1](https://img.shields.io/badge/license-MITNC--1.1-blue)](LICENSE)
 [![Build Android and macOS](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml/badge.svg)](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml)
 
 用 Flutter 整理一周训练、查看负荷和恢复趋势，并借助 AI 复盘。无需部署局域网服务器。
@@ -37,3 +38,10 @@
 - 默认媒体库为空。照片和视频由用户在 Android 设备上选择导入。源码和安装包均不提供比赛视频。
 - 在应用设置里输入个人的 Intervals.icu 和 AI 服务密钥。无需给 CI 配置 API Key、签名证书或生产密钥。发起 AI 复盘会将相应的文字和训练指标发送到选定服务。
 - 提交前运行 `python3 scripts/check_public.py` 检查 Git 文件列表，并用 `gitleaks dir --redact .` 复核干净的源码副本。不要提交个人训练、导出文件、本机配置或密钥。
+
+
+## 许可证
+
+本项目原创代码和文档采用 [MITNC-1.1（MIT + No Capture）](LICENSE)，标识为 `LicenseRef-MITNC-1.1`。使用、修改与分发请遵守[上游规范](https://github.com/the-shop/mitnc/tree/v1.1)和本项目许可证的全部条款。Android APK 和 macOS 应用包均附带完整许可文本。
+
+第三方库、工具和模型保留各自的许可。TrackNetV3 和 RTMO-s 的许可分别见 [TrackNetV3](apps/rally_android/android/app/src/main/assets/licenses/TrackNetV3.txt) 和 [MMPose](apps/rally_android/android/app/src/main/assets/licenses/MMPose.txt)。

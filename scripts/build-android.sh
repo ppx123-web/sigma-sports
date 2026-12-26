@@ -12,5 +12,6 @@ apk=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 python3 "$root/scripts/check_public.py" "$apk"
 mkdir -p "$root/dist"
 cp "$apk" "$root/dist/Sigma-Sports-Android-arm64-preview.apk"
+cp "$root/LICENSE" "$root/dist/LICENSE"
 cd "$root/dist"
 shasum -a 256 Sigma-Sports-Android-arm64-preview.apk > Android-SHA256SUMS

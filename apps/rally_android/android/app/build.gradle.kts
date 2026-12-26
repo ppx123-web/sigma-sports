@@ -13,7 +13,8 @@ val modelOutput = layout.buildDirectory.dir("generated/reviewModels").get().asFi
 val modelFiles = listOf("rtmo_s.onnx", "tracknet3_fp32.onnx")
 val prepareReviewModels by tasks.registering(Sync::class) {
     from(rootProject.file("../../badminton_server/models"))
-    include(modelFiles)
+    from(rootProject.file("../../../LICENSE"))
+    include(modelFiles + "LICENSE")
     into(modelOutput)
 }
 

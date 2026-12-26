@@ -58,7 +58,7 @@ jobs:
       - name: Analyze and test both clients
         run: |
           for app in flutter_app rally_android; do
-            (cd "apps/$app" && flutter pub get --enforce-lockfile && dart analyze lib test && flutter test --no-pub --reporter expanded)
+            (cd "apps/$app" && flutter pub get --enforce-lockfile && dart analyze lib test && flutter test --no-pub --dart-define=SIGMA_MACOS_PRODUCTION=true --reporter expanded)
           done
       - name: Build and inspect APK
         run: scripts/build-android.sh
@@ -66,6 +66,7 @@ jobs:
         with:
           name: Sigma-Sports-Android-arm64-preview
           path: |
+            dist/LICENSE
             dist/Sigma-Sports-Android-arm64-preview.apk
             dist/Android-SHA256SUMS
           if-no-files-found: error
@@ -91,6 +92,7 @@ jobs:
         with:
           name: Sigma-Sports-macOS
           path: |
+            dist/LICENSE
             dist/Sigma-Sports-macOS.zip
             dist/macOS-SHA256SUMS
           if-no-files-found: error

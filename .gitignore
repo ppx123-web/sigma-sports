@@ -50,6 +50,7 @@ dist/
 /*
 !/.gitignore
 !/README.md
+!/LICENSE
 !/.github/
 !/scripts/
 !/apps/
