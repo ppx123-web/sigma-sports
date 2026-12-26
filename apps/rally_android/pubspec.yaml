@@ -1,0 +1,23 @@
+name: rally_review
+description: Sigma Sports 多运动训练分析
+publish_to: 'none'
+version: 2.3.0+15
+environment:
+  sdk: ^3.14.0
+dependencies:
+  sports_sigma_app:
+    path: ../flutter_app
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  http: ^1.6.0
+  cupertino_icons: ^1.0.9
+  cupertino_ui: ^1.1.7
+  material_ui: ^1.5.0
+  video_player: ^2.14.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

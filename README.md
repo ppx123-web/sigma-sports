@@ -1,0 +1,39 @@
+# Sigma Sports
+
+[![Build Android and macOS](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml/badge.svg)](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml)
+
+用 Flutter 整理一周训练、查看负荷和恢复趋势，并借助 AI 复盘。无需部署局域网服务器。
+
+| 平台 | 功能 | 构建产物 |
+| --- | --- | --- |
+| [Android](apps/rally_android/README.md) | 多运动记录、跑步和骑行分析、羽毛球本机视频复盘、周报视频、训练日历和教练 | ARM64 预览 APK |
+| [macOS](apps/flutter_app/README.md) | Intervals.icu 账户同步、周看板、训练与分段详情、趋势、恢复和 DeepSeek 教练 | 包含 Sigma Sports.app 的 ZIP |
+
+手机端的羽球视频复盘、媒体库、周报导出和后台队列使用 Android 原生组件。桌面版侧重于账户数据分析。两个客户端需要分别连接账户，本机视频和凭证不会跨设备同步。
+
+## 获取安装包
+
+在 [GitHub Actions](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml) 打开最近一次成功的运行，在 Artifacts 下载相应平台的包。每次推送到 main、推送 v 开头的标签、提交拉取请求或手动运行时会执行构建。产物保留 14 天，包含 SHA-256 校验文件。
+
+- Android 预览版使用独立包名 `cn.rallylab.rally_review.preview`，可与个人签名的版本并存。CI 在独立环境中使用临时签名，不同运行的预览版可能无法直接覆盖升级。清除或卸载预览版会丢失其本地数据。
+- macOS 使用本机临时签名，未使用 Developer ID 公证。解压外层下载包和应用 ZIP 后可看到 `Sigma Sports.app`。macOS 可能会提示无法验证开发者。仅运行自己确认可信的构建。
+
+## 从源码构建
+
+在仓库根目录使用 Flutter 3.50.2、Python 3 和 Bash。Android 需要 JDK 21、Android SDK 36 和 curl。macOS 需要安装完整 Xcode 并完成首次启动配置。
+
+```sh
+# 在 Linux 或 macOS 构建 Android 预览版
+./scripts/build-android.sh
+
+# 在 Mac 上构建桌面版
+./scripts/build-macos.sh
+```
+
+产物保存在 `dist/`。两个脚本都会检查包内容。Android 脚本下载固定版本的 [TrackNetV3 与 RTMO-s 模型](https://huggingface.co/jinergenkai/badminton-analysis-web/tree/a291e883f3d384f1f6ed4a63c683d9ea25a519b4)，按 SHA-256 校验，模型来源和许可随 [APK 资源](apps/rally_android/android/app/src/main/assets/licenses/) 一起分发。仓库仅包含下载脚本，未包含模型权重。
+
+## 隐私与贡献
+
+- 默认媒体库为空。照片和视频由用户在 Android 设备上选择导入。源码和安装包均不提供比赛视频。
+- 在应用设置里输入个人的 Intervals.icu 和 AI 服务密钥。无需给 CI 配置 API Key、签名证书或生产密钥。发起 AI 复盘会将相应的文字和训练指标发送到选定服务。
+- 提交前运行 `python3 scripts/check_public.py` 检查 Git 文件列表，并用 `gitleaks dir --redact .` 复核干净的源码副本。不要提交个人训练、导出文件、本机配置或密钥。

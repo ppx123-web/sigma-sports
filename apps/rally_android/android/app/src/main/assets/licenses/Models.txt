@@ -1,0 +1,12 @@
+TrackNetV3 (shuttle tracking) and RTMO-s (pose estimation)
+ONNX exports from https://huggingface.co/jinergenkai/badminton-analysis-web
+Revision a291e883f3d384f1f6ed4a63c683d9ea25a519b4
+The exports are packaged without modification. No videos are included.
+
+TrackNetV3, Chen & Wang, ACM MMAsia 2023
+https://github.com/qaz812345/TrackNetV3
+See TrackNetV3.txt for the license including pretrained checkpoints.
+
+RTMO-s, OpenMMLab MMPose
+https://github.com/open-mmlab/mmpose
+See MMPose.txt for the Apache License 2.0.
