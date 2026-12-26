@@ -14,10 +14,14 @@
 
 ## 获取安装包
 
-在 [GitHub Actions](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml) 打开最近一次成功的运行，在 Artifacts 下载相应平台的包。每次推送到 main、推送 v 开头的标签、提交拉取请求或手动运行时会执行构建。产物保留 14 天，包含 SHA-256 校验文件。
+从 [GitHub Releases](https://github.com/ppx123-web/sigma-sports/releases) 下载历史版本，或直接下载最新版。
+
+[Android ARM64 APK](https://github.com/ppx123-web/sigma-sports/releases/latest/download/Sigma-Sports-Android-arm64-preview.apk) · [macOS ZIP](https://github.com/ppx123-web/sigma-sports/releases/latest/download/Sigma-Sports-macOS.zip) · [SHA-256 校验](https://github.com/ppx123-web/sigma-sports/releases/latest/download/SHA256SUMS)
+
+每次推送到 main、推送 v 开头的标签或手动运行主分支工作流后，[GitHub Actions](https://github.com/ppx123-web/sigma-sports/actions/workflows/build.yml) 在两个平台都构建并校验成功后自动发布。新版本首次使用版本标签（如 `v2.3.0`），同版本的新提交追加构建号（如 `v2.3.0-build.4`）。已发布的文件不会被重跑覆盖。拉取请求只构建和测试。Release 附件独立保留，不受 Actions 临时产物 14 天期限影响。
 
 - Android 预览版使用独立包名 `cn.rallylab.rally_review.preview`，可与个人签名的版本并存。CI 在独立环境中使用临时签名，不同运行的预览版可能无法直接覆盖升级。清除或卸载预览版会丢失其本地数据。
-- macOS 使用本机临时签名，未使用 Developer ID 公证。解压外层下载包和应用 ZIP 后可看到 `Sigma Sports.app`。macOS 可能会提示无法验证开发者。仅运行自己确认可信的构建。
+- macOS 使用本机临时签名，未使用 Developer ID 公证。解压应用 ZIP 后可看到 `Sigma Sports.app`。macOS 可能会提示无法验证开发者。仅运行自己确认可信的构建。
 
 ## 从源码构建
 
